@@ -10,7 +10,7 @@ Isp = 300.0    # specific impulse, s
 
 def thrust(t):
     # TODO later: return (Tx, Ty) in newtons. Start with no thrust.
-    return 0.0, 12000.0
+    return 0.0, 0.0
 
 def dynamics(t, state):
     x, y, vx, vy, m = state
