@@ -1,6 +1,8 @@
 import numpy as np
 from scipy.integrate import solve_ivp
 import matplotlib.pyplot as plt
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent
 
 g = 9.81       # gravity, m/s^2
 g0 = 9.81      # standard gravity for the Isp formula
@@ -8,7 +10,7 @@ Isp = 300.0    # specific impulse, s
 
 def thrust(t):
     # TODO later: return (Tx, Ty) in newtons. Start with no thrust.
-    return 0.0, 0.0
+    return 0.0, 12000.0
 
 def dynamics(t, state):
     x, y, vx, vy, m = state
@@ -43,7 +45,8 @@ axs[0].plot(x, y);  axs[0].set_title("Trajectory");      axs[0].set_xlabel("x (m
 axs[1].plot(t, vy); axs[1].set_title("Vertical velocity"); axs[1].set_xlabel("t (s)")
 axs[2].plot(t, m);  axs[2].set_title("Mass");             axs[2].set_xlabel("t (s)")
 plt.tight_layout()
-plt.savefig("plots/free_fall.png", dpi=150)
+(ROOT / "plots").mkdir(exist_ok=True)
+plt.savefig(ROOT / "plots" / "free_fall.png", dpi=150)
 plt.show()
 
 print(f"Landed at t = {t[-1]:.2f} s with vy = {vy[-1]:.2f} m/s")
