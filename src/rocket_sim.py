@@ -9,7 +9,7 @@ g0 = 9.81      # standard gravity for the Isp formula
 Isp = 300.0    # specific impulse, s
 
 def thrust(t):
-    # TODO later: return (Tx, Ty) in newtons. Start with no thrust.
+    #change these return values for horizontal and vertical thrust Tx, Ty for thrust experiments
     return 0.0, 0.0
 
 def dynamics(t, state):
@@ -17,7 +17,7 @@ def dynamics(t, state):
     Tx, Ty = thrust(t)
     T = np.sqrt(Tx**2 + Ty**2)
 
-    # TODO: write the five derivatives from your notes
+    
     dx = vx
     dy = vy
     ax=Tx/m
