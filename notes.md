@@ -10,3 +10,21 @@ Rocket: 1000 kg start mass, starting at 1000 m, Isp = 300 s.
 | 12000 | Climbs from the start and accelerates more over time. Never lands. |
 
 Key observation: a constant thrust cannot give a soft landing, because the rocket's mass keeps changing as fuel burns.
+
+## Delayed burn (engine off, then 20000 N from a start time)
+
+start height 1000 m, mass 1000 kg, Isp = 300 s, solver max_step = 0.0002.
+
+| Start time (s) | Result |
+|---|---|
+| 10.20 | does not land, lowest height reached at 18.5m |
+| 10.25 | does not land, lowest height reached at 8.9m |
+| 10.29 | does not land, lowest height reached at 1.3m |
+| 10.295 | does not land, lowest height reached at 0.3m |
+| 10.297 | lands, very soft landing with vertical velocity vy=-1.30m/s|
+| 10.30 | lands, very soft landing with vertical velocity vy=-3.87m/s|
+
+Takeaways:
+- The window for a soft landing is only about 0.001 s wide.
+- a solver step that is too coarse (0.1 s) made results noisy, because the engine switch-on time got rounded
+- Hand-tuning works for one case, but breaks if mass, thrust or height changes. An optimizer should find this automatically.
