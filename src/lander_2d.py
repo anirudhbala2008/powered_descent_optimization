@@ -43,6 +43,9 @@ print("max thrust used (N):", round(np.linalg.norm(thrust.value, axis=1).max()))
 print("final position:", np.round(pos.value[-1], 3))
 print("final velocity:", np.round(vel.value[-1], 3))
 
+
+(ROOT / "data").mkdir(exist_ok=True)
+np.savez(ROOT / "data" / "lander_solution.npz", thrust=thrust.value, tf=tf)
 t = np.linspace(0, tf, N + 1)
 fig, axs = plt.subplots(1, 3, figsize=(14, 4))
 axs[0].plot(pos.value[:, 0], pos.value[:, 1])

@@ -42,3 +42,9 @@ Takeaways:
 - tf = 30 s: optimal with about 100 kg of fuel, because a longer flight means fighting gravity for longer.
 - The optimizer chose the "coast, then burn" plan on its own, matching the delayed burn found by hand.
 - Limits of this model: constant mass and a fixed flight time.
+
+## Validation of the 2D lander in an independent simulation
+
+- Constant mass: the optimizer's thrust plan lands at (0, 0) with zero velocity, confirming the optimizer's physics matches the simulation.
+- Variable mass: the same plan ends 94.65 m above the ground and still rising at 15.88 m/s, because the rocket gets lighter and over-brakes.
+- Next: put the changing mass inside the optimization so the plan works for a real, fuel-burning rocket.
