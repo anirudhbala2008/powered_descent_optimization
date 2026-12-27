@@ -9,7 +9,7 @@ g = 9.81            # gravity (m/s^2)
 m = 1000.0          # rocket mass, kept constant for now (kg)
 Isp = 300.0         # specific impulse (s)
 T_max = 20000.0     # strongest engine push (N)
-tf = 24.0           # total flight time (s)
+tf = 30.0           # total flight time (s)
 N = 120             # number of time steps
 dt = tf / N
 

@@ -28,3 +28,9 @@ Takeaways:
 - The window for a soft landing is only about 0.001 s wide.
 - a solver step that is too coarse (0.1 s) made results noisy, because the engine switch-on time got rounded
 - Hand-tuning works for one case, but breaks if mass, thrust or height changes. An optimizer should find this automatically.
+
+## Block minimum-fuel problem (move a block 0 to 10, at rest at both ends)
+
+- Baseline (T = 10 s, u_max = 1): total push 2.256, with a short push, a long coast and a short brake.
+- u_max = 0.5: longer push phases and a higher total push, because a weaker engine needs more time to build speed.
+- T = 20 s: shorter push phases and a lower total push, because more time allows a slower and cheaper cruise.
