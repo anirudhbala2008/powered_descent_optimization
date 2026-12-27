@@ -34,3 +34,15 @@ Takeaways:
 - Baseline (T = 10 s, u_max = 1): total push 2.256, with a short push, a long coast and a short brake.
 - u_max = 0.5: longer push phases and a higher total push, because a weaker engine needs more time to build speed.
 - T = 20 s: shorter push phases and a lower total push, because more time allows a slower and cheaper cruise.
+
+## 2D lander optimization (constant mass, fixed flight time)
+
+- tf = 24 s: about 81 kg of fuel, with a short burst, a coast and a long final burn.
+- tf = 30 s: about 100 kg of fuel, because a longer flight means fighting gravity for longer.
+
+## 2D lander optimization (constant mass, fixed flight time)
+
+- tf = 24 s: optimal with about 81 kg of fuel, using a short burst, a coast and a long final burn.
+- tf = 30 s: optimal with about 100 kg of fuel, because a longer flight means fighting gravity for longer.
+- The optimizer chose the "coast, then burn" plan on its own, matching the delayed burn found by hand.
+- Limits of this model: constant mass and a fixed flight time.
