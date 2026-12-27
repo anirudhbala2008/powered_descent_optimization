@@ -1,14 +1,11 @@
 import cvxpy as cp
 
-x = cp.Variable()
-y = cp.Variable()
+u = cp.Variable(5)
 
-objective = cp.Minimize((x - 3)**2 + (y - 2)**2)
-constraints = [x + y <= 4]
+objective = cp.Minimize(cp.sum_squares(u))
+constraints = [cp.sum(u) == 10, u >= 0]
 
 problem = cp.Problem(objective, constraints)
 problem.solve()
 
-print("x =", x.value)
-print("y =", y.value)
-print("minimum value =", problem.value)
+print(u.value)
