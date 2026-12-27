@@ -35,10 +35,6 @@ Takeaways:
 - u_max = 0.5: longer push phases and a higher total push, because a weaker engine needs more time to build speed.
 - T = 20 s: shorter push phases and a lower total push, because more time allows a slower and cheaper cruise.
 
-## 2D lander optimization (constant mass, fixed flight time)
-
-- tf = 24 s: about 81 kg of fuel, with a short burst, a coast and a long final burn.
-- tf = 30 s: about 100 kg of fuel, because a longer flight means fighting gravity for longer.
 
 ## 2D lander optimization (constant mass, fixed flight time)
 
