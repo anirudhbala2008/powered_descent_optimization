@@ -10,7 +10,8 @@ Isp = 300.0
 m0 = 1000.0
 VARIABLE_MASS = True   # True = let the mass drop as fuel burns
 
-data = np.load(ROOT / "data" / "lander_solution.npz")
+SOLUTION_FILE = "lander_mass_solution.npz"
+data = np.load(ROOT / "data" / SOLUTION_FILE)
 thrust = data["thrust"]
 tf = float(data["tf"])
 N = len(thrust)

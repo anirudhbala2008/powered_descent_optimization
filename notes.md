@@ -48,3 +48,9 @@ Takeaways:
 - Constant mass: the optimizer's thrust plan lands at (0, 0) with zero velocity, confirming the optimizer's physics matches the simulation.
 - Variable mass: the same plan ends 94.65 m above the ground and still rising at 15.88 m/s, because the rocket gets lighter and over-brakes.
 - Next: put the changing mass inside the optimization so the plan works for a real, fuel-burning rocket.
+
+## 2D lander with changing mass (convexified)
+
+- Changing variables to acceleration (thrust divided by mass) and the log of the mass makes the problem convex again, and the optimizer reports a fuel burn of 78.0 kg at 24 s.
+- Validation with the mass dropping as fuel burns: the plan lands at (0.00, -0.01) m with zero velocity, compared with a 43 m miss for the constant-mass plan.
+- Remaining simplifications: fixed flight time, and the engine can switch fully off, which a real engine often cannot.
