@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 N = 50
-T = 10.0
+T = 20.0
 dt = T / N
 u_max = 1.0
 
